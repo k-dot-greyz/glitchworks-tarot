@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="640" viewBox="0 0 1360 640"><rect width="1360" height="640" fill="#07090C"/>
+<text x="56" y="56" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Reveal and focus  —  D-01 PENDING alt (cyan/magenta not approved)</text>
+<text x="56" y="84" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">Hairline RGB split (1.5px) on the frame line only. Never on cover pixels. One flip, under 400ms, then it settles.</text>
+<text x="176" y="140" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="middle" letter-spacing="1">0ms · face down</text>
+<text x="496" y="140" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="middle" letter-spacing="1">~180ms · mid-reveal (outline = motion trace)</text>
+<text x="816" y="140" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="middle" letter-spacing="1">≤400ms · settled</text>
+<text x="1136" y="140" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="middle" letter-spacing="1">keyboard focus</text>
+<g transform="translate(56,164)"><rect x="0" y="0" width="240" height="420" rx="16" fill="#161B22" stroke="#1F2630"/>
+<rect x="12" y="12" width="216" height="396" rx="10" fill="none" stroke="#2A313B"/>
+<line x1="24" y1="55" x2="216" y2="55" stroke="#1F2630" />
+<line x1="24" y1="86" x2="216" y2="86" stroke="#1F2630" />
+<line x1="24" y1="117" x2="216" y2="117" stroke="#1F2630" />
+<line x1="24" y1="148" x2="216" y2="148" stroke="#1F2630" />
+<line x1="24" y1="179" x2="216" y2="179" stroke="#1F2630" />
+<line x1="24" y1="210" x2="216" y2="210" stroke="#1F2630" />
+<line x1="24" y1="241" x2="216" y2="241" stroke="#1F2630" />
+<line x1="24" y1="272" x2="216" y2="272" stroke="#1F2630" />
+<line x1="24" y1="303" x2="216" y2="303" stroke="#1F2630" />
+<line x1="24" y1="334" x2="216" y2="334" stroke="#1F2630" />
+<line x1="24" y1="365" x2="216" y2="365" stroke="#1F2630" />
+<rect x="72" y="162" width="96" height="96" fill="#161B22" stroke="#2A313B" transform="rotate(45 120 210)"/>
+<text x="120" y="216" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="500" fill="#8B919A" text-anchor="middle" letter-spacing="0">gZ</text>
+<rect x="96" y="290" width="48" height="2" fill="#00FFF9"/></g>
+<g transform="translate(496,164) matrix(0.82,-0.02,0,1,-120,3)" opacity=".18"><rect x="0" y="0" width="240" height="420" rx="16" fill="none" stroke="#8B919A"/></g>
+<g transform="translate(496,164) matrix(0.46,0.035,0,1,-120,-4)"><rect x="0" y="0" width="240" height="420" rx="16" fill="#0E1116" stroke="#1F2630" stroke-width="1"/>
+<rect x="-2.0" y="0" width="240" height="420" rx="16" fill="none" stroke="#00FFF9" stroke-width="1" opacity="0.85"/><rect x="2.0" y="0" width="240" height="420" rx="16" fill="none" stroke="#FF2D6F" stroke-width="1" opacity="0.7"/>
+<rect x="12" y="12" width="216" height="396" rx="10" fill="none" stroke="#1F2630"/>
+<text x="22" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1.2">II</text>
+<text x="218" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="end" letter-spacing="1.2">A-SIDE</text>
+<clipPath id="ca1"><rect x="12" y="48" width="216" height="216"/></clipPath>
+<g clip-path="url(#ca1)"><rect x="12" y="48" width="216" height="216" fill="#2D1E2F"/>
+<rect x="12" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.96"/>
+<rect x="42.0" y="48" width="18.0" height="216" fill="#7A4E5A" opacity="0.85"/>
+<rect x="60.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.80"/>
+<rect x="69.0" y="48" width="2.0" height="216" fill="#C4A69F" opacity="0.43"/>
+<rect x="71.0" y="48" width="2.0" height="216" fill="#C4A69F" opacity="0.57"/>
+<rect x="73.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.69"/>
+<rect x="103.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.88"/>
+<rect x="112.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.78"/>
+<rect x="121.0" y="48" width="18.0" height="216" fill="#2D1E2F" opacity="0.62"/>
+<rect x="139.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.73"/>
+<rect x="169.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.89"/>
+<rect x="199.0" y="48" width="4.0" height="216" fill="#C4A69F" opacity="0.80"/>
+<rect x="203.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.83"/>
+<rect x="212.0" y="48" width="4.0" height="216" fill="#7A4E5A" opacity="0.64"/>
+<rect x="216.0" y="48" width="4.0" height="216" fill="#C4A69F" opacity="0.82"/>
+<rect x="220.0" y="48" width="30.0" height="216" fill="#2D1E2F" opacity="0.82"/>
+</g>
+<line x1="20" y1="272" x2="220" y2="272" stroke="#1F2630"/>
+<text x="20" y="300" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Live Current</text>
+<text x="20" y="322" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Persona One</text>
+<text x="20" y="344" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">2026</text>
+<text x="20" y="366" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">The record</text>
+<text x="20" y="394" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0.8">placeholder art</text>
+<circle cx="202" cy="306" r="15" fill="none" stroke="#00FFF9"/><polygon points="197,298 197,314 210,306" fill="#00FFF9"/></g>
+<g transform="translate(696,164)"><rect x="0" y="0" width="240" height="420" rx="16" fill="#0E1116" stroke="#1F2630" stroke-width="1"/>
+<rect x="12" y="12" width="216" height="396" rx="10" fill="none" stroke="#1F2630"/>
+<text x="22" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1.2">II</text>
+<text x="218" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="end" letter-spacing="1.2">A-SIDE</text>
+<clipPath id="ca2"><rect x="12" y="48" width="216" height="216"/></clipPath>
+<g clip-path="url(#ca2)"><rect x="12" y="48" width="216" height="216" fill="#2D1E2F"/>
+<rect x="12" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.96"/>
+<rect x="42.0" y="48" width="18.0" height="216" fill="#7A4E5A" opacity="0.85"/>
+<rect x="60.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.80"/>
+<rect x="69.0" y="48" width="2.0" height="216" fill="#C4A69F" opacity="0.43"/>
+<rect x="71.0" y="48" width="2.0" height="216" fill="#C4A69F" opacity="0.57"/>
+<rect x="73.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.69"/>
+<rect x="103.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.88"/>
+<rect x="112.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.78"/>
+<rect x="121.0" y="48" width="18.0" height="216" fill="#2D1E2F" opacity="0.62"/>
+<rect x="139.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.73"/>
+<rect x="169.0" y="48" width="30.0" height="216" fill="#7A4E5A" opacity="0.89"/>
+<rect x="199.0" y="48" width="4.0" height="216" fill="#C4A69F" opacity="0.80"/>
+<rect x="203.0" y="48" width="9.0" height="216" fill="#7A4E5A" opacity="0.83"/>
+<rect x="212.0" y="48" width="4.0" height="216" fill="#7A4E5A" opacity="0.64"/>
+<rect x="216.0" y="48" width="4.0" height="216" fill="#C4A69F" opacity="0.82"/>
+<rect x="220.0" y="48" width="30.0" height="216" fill="#2D1E2F" opacity="0.82"/>
+</g>
+<line x1="20" y1="272" x2="220" y2="272" stroke="#1F2630"/>
+<text x="20" y="300" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Live Current</text>
+<text x="20" y="322" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Persona One</text>
+<text x="20" y="344" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">2026</text>
+<text x="20" y="366" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">The record</text>
+<text x="20" y="394" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0.8">placeholder art</text>
+<circle cx="202" cy="306" r="15" fill="none" stroke="#00FFF9"/><polygon points="197,298 197,314 210,306" fill="#00FFF9"/></g>
+<g transform="translate(1016,164)"><rect x="0" y="0" width="240" height="420" rx="16" fill="#0E1116" stroke="#2A313B" stroke-width="1.5"/>
+<rect x="12" y="12" width="216" height="396" rx="10" fill="none" stroke="#1F2630"/>
+<text x="22" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1.2">III</text>
+<text x="218" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#00FFF9" text-anchor="end" letter-spacing="1.2">B-SIDE</text>
+<clipPath id="ca3"><rect x="12" y="48" width="216" height="216"/></clipPath>
+<g clip-path="url(#ca3)"><rect x="12" y="48" width="216" height="216" fill="#5E548E"/>
+<polygon points="120.0,82.56 197.76,220.8 42.24,220.8" fill="#231942"/>
+<polygon points="120.0,121.44000000000001 163.2,199.2 76.8,199.2" fill="#E0B1CB"/>
+</g>
+<line x1="20" y1="272" x2="220" y2="272" stroke="#1F2630"/>
+<text x="20" y="300" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">After Image</text>
+<text x="20" y="322" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Persona Two</text>
+<text x="20" y="344" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">2025</text>
+<text x="20" y="366" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">Next · deeper cut</text>
+<text x="20" y="394" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0.8">placeholder art</text>
+<circle cx="202" cy="306" r="15" fill="none" stroke="#00FFF9"/><polygon points="197,298 197,314 210,306" fill="#00FFF9"/>
+<rect x="-3" y="-3" width="246" height="426" rx="19" fill="none" stroke="#00FFF9" stroke-width="2"/>
+<rect x="-5" y="-3" width="246" height="426" rx="19" fill="none" stroke="#00FFF9" stroke-width="1" opacity=".7"/>
+<rect x="-1.5" y="-3" width="246" height="426" rx="19" fill="none" stroke="#FF2D6F" stroke-width="1" opacity=".75"/></g>
+<rect x="1060" y="40" width="250" height="34" rx="6" fill="none" stroke="#FF2D6F"/><text x="1185" y="62" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#FF2D6F" text-anchor="middle" letter-spacing="1">D-01 PENDING · NOT FOR SHIP</text>
+</svg>

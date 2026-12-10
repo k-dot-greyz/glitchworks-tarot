@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900"><rect width="1440" height="900" fill="#07090C"/>
+<defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7FD1C1" stop-opacity=".16"/><stop offset="1" stop-color="#7FD1C1" stop-opacity="0"/></radialGradient></defs>
+<rect x="40" y="90" width="640" height="720" fill="url(#glow)"/>
+<line x1="0" y1="430" x2="1440" y2="430" stroke="#1F2630"/>
+<line x1="0" y1="428" x2="150" y2="428" stroke="#7FD1C1" opacity=".9"/><line x1="0" y1="432" x2="150" y2="432" stroke="#FF5A4E" opacity=".6"/>
+<text x="72" y="64" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#7FD1C1" text-anchor="start" letter-spacing="1.4">HYPE MODE · DROP WINDOW · drop hero + landing feature only</text>
+<g transform="translate(150,110) scale(1.5)"><rect x="0" y="0" width="240" height="420" rx="16" fill="#0E1116" stroke="#7FD1C1" stroke-width="1.5"/>
+<rect x="-1.0" y="0" width="240" height="420" rx="16" fill="none" stroke="#7FD1C1" stroke-width="1" opacity="0.85"/><rect x="1.0" y="0" width="240" height="420" rx="16" fill="none" stroke="#FF5A4E" stroke-width="1" opacity="0.7"/>
+<rect x="12" y="12" width="216" height="396" rx="10" fill="none" stroke="#1F2630"/>
+<text x="22" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1.2">I</text>
+<text x="218" y="32" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="end" letter-spacing="1.2">A-SIDE</text>
+<clipPath id="ch1"><rect x="12" y="48" width="216" height="216"/></clipPath>
+<g clip-path="url(#ch1)"><rect x="12" y="48" width="216" height="216" fill="#3A0F0F"/>
+<polygon points="12,264 228,48 228,264" fill="#F08A4B"/>
+<circle cx="76.8" cy="112.8" r="23.76" fill="#F6D5B8"/>
+</g>
+<line x1="20" y1="272" x2="220" y2="272" stroke="#1F2630"/>
+<text x="20" y="300" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Live Current</text>
+<text x="20" y="322" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Persona One</text>
+<text x="20" y="344" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">2026</text>
+<text x="20" y="366" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">New single</text>
+<text x="20" y="394" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0.8">placeholder art</text>
+<circle cx="202" cy="306" r="15" fill="none" stroke="#7FD1C1"/><polygon points="197,298 197,314 210,306" fill="#7FD1C1"/></g>
+<text x="640" y="300" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="2">NEW SINGLE</text>
+<text x="640" y="380" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="700" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Live Current</text>
+<text x="640" y="424" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="400" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Persona One</text>
+<text x="640" y="476" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="1.2">OUT 2026-12-18 · 00:00 UTC+2</text>
+<text x="640" y="520" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">Three tracks. A-side, instrumental, and a deeper cut.</text>
+<rect x="640" y="560" width="148" height="48" rx="24" fill="#7FD1C1"/><text x="714" y="590" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="600" fill="#07090C" text-anchor="middle" letter-spacing="0">Play</text>
+<rect x="804" y="560" width="180" height="48" rx="24" fill="none" stroke="#2A313B"/><text x="894" y="590" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="500" fill="#ECE6E8" text-anchor="middle" letter-spacing="0">Add to queue</text>
+<clipPath id="ctr0"><rect x="640" y="650" width="112" height="112"/></clipPath>
+<g clip-path="url(#ctr0)"><rect x="640" y="650" width="112" height="112" fill="#3A0F0F"/>
+<polygon points="640,762 752,650 752,762" fill="#F08A4B"/>
+<circle cx="673.6" cy="683.6" r="12.32" fill="#F6D5B8"/>
+</g>
+<rect x="640" y="650" width="112" height="112" fill="none" stroke="#1F2630"/>
+<text x="640" y="782" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1">A-SIDE</text>
+<clipPath id="ctr1"><rect x="772" y="650" width="112" height="112"/></clipPath>
+<g clip-path="url(#ctr1)"><rect x="772" y="650" width="112" height="112" fill="#0F3D3E"/>
+<rect x="772" y="719.44" width="112" height="42.56" fill="#4F8A7E" opacity=".55"/>
+<circle cx="814.56" cy="711.6" r="29.12" fill="#E2DCC8"/>
+<rect x="772" y="721.6800000000001" width="112" height="1.344" fill="#0F3D3E"/>
+<rect x="772" y="727.84" width="112" height="1.344" fill="#0F3D3E"/>
+<rect x="772" y="734.0" width="112" height="1.344" fill="#0F3D3E"/>
+<rect x="772" y="740.16" width="112" height="1.344" fill="#0F3D3E"/>
+<rect x="772" y="746.3199999999999" width="112" height="1.344" fill="#0F3D3E"/>
+<rect x="772" y="752.48" width="112" height="1.344" fill="#0F3D3E"/>
+</g>
+<rect x="772" y="650" width="112" height="112" fill="none" stroke="#1F2630"/>
+<text x="772" y="782" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#8B919A" text-anchor="start" letter-spacing="1">INSTRUMENTAL</text>
+<clipPath id="ctr2"><rect x="904" y="650" width="112" height="112"/></clipPath>
+<g clip-path="url(#ctr2)"><rect x="904" y="650" width="112" height="112" fill="#101010"/>
+<rect x="906.0" y="731.3" width="1.8666666666666667" height="1.4" fill="#EF233C"/>
+<rect x="976.9" y="691.3" width="1.8666666666666667" height="2.3" fill="#8D99AE"/>
+<rect x="927.6" y="749.6" width="1.8666666666666667" height="1.1" fill="#EF233C"/>
+<rect x="1012.9" y="675.2" width="1.8666666666666667" height="6.0" fill="#8D99AE"/>
+<rect x="946.7" y="685.4" width="1.8666666666666667" height="4.7" fill="#EF233C"/>
+<rect x="965.9" y="688.8" width="1.8666666666666667" height="5.7" fill="#EF233C"/>
+<rect x="909.0" y="695.5" width="1.8666666666666667" height="5.6" fill="#8D99AE"/>
+<rect x="949.9" y="667.5" width="1.8666666666666667" height="3.4" fill="#8D99AE"/>
+<rect x="997.6" y="759.7" width="1.8666666666666667" height="5.9" fill="#EF233C"/>
+<rect x="983.2" y="676.8" width="1.8666666666666667" height="6.0" fill="#EF233C"/>
+<rect x="972.3" y="655.5" width="1.8666666666666667" height="4.0" fill="#EF233C"/>
+<rect x="979.6" y="739.2" width="1.8666666666666667" height="2.6" fill="#8D99AE"/>
+<rect x="987.5" y="693.8" width="1.8666666666666667" height="1.3" fill="#EF233C"/>
+<rect x="1007.0" y="693.4" width="1.8666666666666667" height="4.2" fill="#8D99AE"/>
+<rect x="1014.6" y="652.8" width="1.8666666666666667" height="0.9" fill="#8D99AE"/>
+<rect x="935.2" y="729.6" width="1.8666666666666667" height="0.6" fill="#EF233C"/>
+<rect x="963.7" y="672.9" width="1.8666666666666667" height="1.6" fill="#EF233C"/>
+<rect x="1008.8" y="664.3" width="1.8666666666666667" height="1.5" fill="#8D99AE"/>
+<rect x="938.3" y="716.6" width="1.8666666666666667" height="5.3" fill="#EF233C"/>
+<rect x="962.0" y="754.6" width="1.8666666666666667" height="0.9" fill="#EF233C"/>
+<rect x="979.8" y="691.2" width="1.8666666666666667" height="5.4" fill="#EF233C"/>
+<rect x="937.4" y="733.2" width="1.8666666666666667" height="4.7" fill="#EF233C"/>
+<rect x="982.8" y="723.8" width="1.8666666666666667" height="4.7" fill="#EF233C"/>
+<rect x="1012.6" y="745.5" width="1.8666666666666667" height="1.1" fill="#8D99AE"/>
+<rect x="918.7" y="696.8" width="1.8666666666666667" height="5.7" fill="#EF233C"/>
+<rect x="960.9" y="731.5" width="1.8666666666666667" height="3.5" fill="#EF233C"/>
+<rect x="913.7" y="758.8" width="1.8666666666666667" height="0.8" fill="#8D99AE"/>
+<rect x="1004.7" y="663.4" width="1.8666666666666667" height="1.9" fill="#8D99AE"/>
+<rect x="995.7" y="655.3" width="1.8666666666666667" height="1.8" fill="#EF233C"/>
+<rect x="930.7" y="694.0" width="1.8666666666666667" height="5.8" fill="#EF233C"/>
+<rect x="975.8" y="670.3" width="1.8666666666666667" height="5.7" fill="#8D99AE"/>
+<rect x="959.2" y="726.2" width="1.8666666666666667" height="6.1" fill="#8D99AE"/>
+<rect x="1008.7" y="732.6" width="1.8666666666666667" height="2.1" fill="#8D99AE"/>
+<rect x="969.3" y="749.8" width="1.8666666666666667" height="0.7" fill="#EF233C"/>
+<rect x="919.7" y="695.5" width="1.8666666666666667" height="1.4" fill="#EF233C"/>
+<rect x="978.5" y="708.7" width="1.8666666666666667" height="3.8" fill="#8D99AE"/>
+<rect x="998.5" y="734.9" width="1.8666666666666667" height="3.5" fill="#EF233C"/>
+<rect x="978.8" y="714.1" width="1.8666666666666667" height="6.2" fill="#8D99AE"/>
+<rect x="908.2" y="749.9" width="1.8666666666666667" height="2.1" fill="#EF233C"/>
+<rect x="962.6" y="746.0" width="1.8666666666666667" height="5.0" fill="#8D99AE"/>
+<rect x="957.7" y="677.2" width="1.8666666666666667" height="3.3" fill="#8D99AE"/>
+<rect x="960.0" y="722.7" width="1.8666666666666667" height="5.4" fill="#8D99AE"/>
+<rect x="1011.4" y="725.4" width="1.8666666666666667" height="6.1" fill="#EF233C"/>
+<rect x="948.8" y="737.5" width="1.8666666666666667" height="1.9" fill="#8D99AE"/>
+<rect x="957.9" y="698.6" width="1.8666666666666667" height="4.2" fill="#8D99AE"/>
+<rect x="922.5" y="673.9" width="1.8666666666666667" height="1.1" fill="#EF233C"/>
+<rect x="999.0" y="724.0" width="1.8666666666666667" height="2.2" fill="#EF233C"/>
+<rect x="908.8" y="737.1" width="1.8666666666666667" height="6.2" fill="#EF233C"/>
+<rect x="972.6" y="742.9" width="1.8666666666666667" height="6.2" fill="#EF233C"/>
+<rect x="920.0" y="730.8" width="1.8666666666666667" height="3.5" fill="#8D99AE"/>
+<rect x="921.5" y="713.6" width="1.8666666666666667" height="3.9" fill="#EF233C"/>
+<rect x="968.4" y="747.1" width="1.8666666666666667" height="4.7" fill="#EF233C"/>
+<rect x="986.1" y="757.7" width="1.8666666666666667" height="1.3" fill="#8D99AE"/>
+<rect x="913.9" y="744.3" width="1.8666666666666667" height="1.7" fill="#8D99AE"/>
+<rect x="915.5" y="752.2" width="1.8666666666666667" height="4.1" fill="#8D99AE"/>
+<rect x="1005.1" y="755.8" width="1.8666666666666667" height="2.5" fill="#EF233C"/>
+<rect x="1000.0" y="679.2" width="1.8666666666666667" height="1.1" fill="#EF233C"/>
+<rect x="931.5" y="710.4" width="1.8666666666666667" height="4.1" fill="#8D99AE"/>
+<rect x="969.3" y="726.7" width="1.8666666666666667" height="3.6" fill="#EF233C"/>
+<rect x="953.1" y="676.3" width="1.8666666666666667" height="5.4" fill="#EF233C"/>
+<rect x="990.7" y="756.8" width="1.8666666666666667" height="5.9" fill="#EF233C"/>
+<rect x="949.4" y="681.4" width="1.8666666666666667" height="0.9" fill="#EF233C"/>
+<rect x="921.9" y="728.6" width="1.8666666666666667" height="2.0" fill="#8D99AE"/>
+<rect x="994.6" y="715.6" width="1.8666666666666667" height="4.8" fill="#EF233C"/>
+<rect x="955.7" y="746.0" width="1.8666666666666667" height="4.4" fill="#8D99AE"/>
+<rect x="914.9" y="750.2" width="1.8666666666666667" height="1.6" fill="#8D99AE"/>
+<rect x="983.5" y="727.0" width="1.8666666666666667" height="2.1" fill="#8D99AE"/>
+<rect x="969.6" y="659.3" width="1.8666666666666667" height="1.6" fill="#EF233C"/>
+<rect x="953.6" y="695.0" width="1.8666666666666667" height="3.5" fill="#EF233C"/>
+<rect x="950.9" y="681.1" width="1.8666666666666667" height="2.0" fill="#EF233C"/>
+<rect x="910.9" y="741.9" width="1.8666666666666667" height="5.3" fill="#EF233C"/>
+<rect x="980.3" y="704.0" width="1.8666666666666667" height="2.7" fill="#EF233C"/>
+<rect x="984.0" y="754.2" width="1.8666666666666667" height="2.3" fill="#8D99AE"/>
+<rect x="965.1" y="670.3" width="1.8666666666666667" height="4.3" fill="#EF233C"/>
+<rect x="964.0" y="715.2" width="1.8666666666666667" height="2.7" fill="#EF233C"/>
+<rect x="915.6" y="758.6" width="1.8666666666666667" height="5.5" fill="#8D99AE"/>
+<rect x="906.4" y="745.6" width="1.8666666666666667" height="2.9" fill="#8D99AE"/>
+<rect x="1007.9" y="667.6" width="1.8666666666666667" height="4.1" fill="#8D99AE"/>
+<rect x="935.9" y="662.0" width="1.8666666666666667" height="2.4" fill="#EF233C"/>
+<rect x="976.7" y="661.7" width="1.8666666666666667" height="5.6" fill="#8D99AE"/>
+<rect x="973.3" y="661.0" width="1.8666666666666667" height="4.6" fill="#8D99AE"/>
+<rect x="1012.6" y="713.0" width="1.8666666666666667" height="6.0" fill="#8D99AE"/>
+<rect x="928.4" y="727.9" width="1.8666666666666667" height="2.1" fill="#8D99AE"/>
+<rect x="959.1" y="671.5" width="1.8666666666666667" height="0.9" fill="#8D99AE"/>
+<rect x="908.2" y="663.3" width="1.8666666666666667" height="5.1" fill="#EF233C"/>
+<rect x="948.7" y="658.6" width="1.8666666666666667" height="3.1" fill="#EF233C"/>
+<rect x="995.6" y="715.5" width="1.8666666666666667" height="0.5" fill="#EF233C"/>
+<rect x="918.1" y="711.8" width="1.8666666666666667" height="2.9" fill="#EF233C"/>
+<rect x="983.2" y="692.2" width="1.8666666666666667" height="4.3" fill="#8D99AE"/>
+<rect x="940.5" y="756.7" width="1.8666666666666667" height="1.5" fill="#EF233C"/>
+<rect x="1007.8" y="746.3" width="1.8666666666666667" height="4.8" fill="#EF233C"/>
+<rect x="974.9" y="729.5" width="1.8666666666666667" height="4.5" fill="#8D99AE"/>
+<rect x="924.3" y="758.8" width="1.8666666666666667" height="5.1" fill="#8D99AE"/>
+<rect x="982.8" y="680.5" width="1.8666666666666667" height="4.9" fill="#8D99AE"/>
+<rect x="906.0" y="740.3" width="1.8666666666666667" height="1.8" fill="#EF233C"/>
+<rect x="932.1" y="704.6" width="1.8666666666666667" height="4.4" fill="#8D99AE"/>
+<rect x="920.8" y="742.9" width="1.8666666666666667" height="2.7" fill="#8D99AE"/>
+<rect x="1007.4" y="684.8" width="1.8666666666666667" height="5.8" fill="#8D99AE"/>
+<rect x="973.4" y="652.9" width="1.8666666666666667" height="4.8" fill="#EF233C"/>
+<rect x="1015.5" y="755.3" width="1.8666666666666667" height="1.7" fill="#8D99AE"/>
+<rect x="979.5" y="728.5" width="1.8666666666666667" height="0.7" fill="#8D99AE"/>
+<rect x="1008.5" y="694.2" width="1.8666666666666667" height="4.1" fill="#EF233C"/>
+<rect x="998.5" y="651.6" width="1.8666666666666667" height="1.8" fill="#8D99AE"/>
+<rect x="963.0" y="707.9" width="1.8666666666666667" height="2.0" fill="#8D99AE"/>
+<rect x="995.6" y="759.5" width="1.8666666666666667" height="3.1" fill="#8D99AE"/>
+<rect x="988.7" y="758.2" width="1.8666666666666667" height="3.3" fill="#EF233C"/>
+<rect x="1000.3" y="696.0" width="1.8666666666666667" height="5.2" fill="#EF233C"/>
+<rect x="921.2" y="727.5" width="1.8666666666666667" height="3.0" fill="#8D99AE"/>
+<rect x="952.6" y="657.6" width="1.8666666666666667" height="2.1" fill="#8D99AE"/>
+<rect x="979.8" y="700.4" width="1.8666666666666667" height="4.0" fill="#EF233C"/>
+<rect x="966.5" y="725.8" width="1.8666666666666667" height="4.4" fill="#8D99AE"/>
+<rect x="952.5" y="704.9" width="1.8666666666666667" height="3.2" fill="#EF233C"/>
+<rect x="934.3" y="703.6" width="1.8666666666666667" height="0.7" fill="#8D99AE"/>
+<rect x="918.5" y="752.8" width="1.8666666666666667" height="4.8" fill="#8D99AE"/>
+<rect x="926.4" y="659.1" width="1.8666666666666667" height="3.1" fill="#8D99AE"/>
+<rect x="972.5" y="683.8" width="1.8666666666666667" height="3.8" fill="#EF233C"/>
+<rect x="968.2" y="726.1" width="1.8666666666666667" height="3.9" fill="#EF233C"/>
+<rect x="943.5" y="726.7" width="1.8666666666666667" height="3.8" fill="#8D99AE"/>
+<rect x="927.1" y="715.5" width="1.8666666666666667" height="1.8" fill="#8D99AE"/>
+<rect x="943.3" y="752.5" width="1.8666666666666667" height="1.1" fill="#EF233C"/>
+<rect x="992.8" y="750.7" width="1.8666666666666667" height="1.2" fill="#EF233C"/>
+<rect x="947.7" y="761.1" width="1.8666666666666667" height="0.9" fill="#EF233C"/>
+<rect x="969.1" y="680.9" width="1.8666666666666667" height="1.8" fill="#EF233C"/>
+<rect x="993.7" y="732.8" width="1.8666666666666667" height="2.5" fill="#8D99AE"/>
+<rect x="992.9" y="694.0" width="1.8666666666666667" height="5.4" fill="#EF233C"/>
+<rect x="1012.6" y="662.6" width="1.8666666666666667" height="2.4" fill="#8D99AE"/>
+<rect x="949.0" y="721.3" width="1.8666666666666667" height="3.3" fill="#8D99AE"/>
+<rect x="982.7" y="699.0" width="1.8666666666666667" height="3.8" fill="#EF233C"/>
+<rect x="972.2" y="679.1" width="1.8666666666666667" height="4.2" fill="#8D99AE"/>
+<rect x="934.5" y="650.2" width="1.8666666666666667" height="0.6" fill="#EF233C"/>
+<rect x="988.7" y="749.6" width="1.8666666666666667" height="0.8" fill="#8D99AE"/>
+<rect x="976.7" y="694.1" width="1.8666666666666667" height="5.4" fill="#8D99AE"/>
+<rect x="925.2" y="749.1" width="1.8666666666666667" height="1.2" fill="#EF233C"/>
+<rect x="913.9" y="744.0" width="1.8666666666666667" height="6.1" fill="#8D99AE"/>
+<rect x="985.5" y="670.6" width="1.8666666666666667" height="3.3" fill="#8D99AE"/>
+<rect x="967.9" y="665.3" width="1.8666666666666667" height="5.3" fill="#8D99AE"/>
+<rect x="1001.9" y="659.7" width="1.8666666666666667" height="4.6" fill="#8D99AE"/>
+<rect x="977.9" y="726.6" width="1.8666666666666667" height="3.4" fill="#EF233C"/>
+<rect x="1014.2" y="667.5" width="1.8666666666666667" height="5.6" fill="#8D99AE"/>
+<rect x="914.2" y="714.4" width="1.8666666666666667" height="0.6" fill="#EF233C"/>
+<rect x="904" y="703.76" width="112" height="4.48" fill="#EF233C"/>
+</g>
+<rect x="904" y="650" width="112" height="112" fill="none" stroke="#1F2630"/>
+<text x="904" y="782" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="500" fill="#7FD1C1" text-anchor="start" letter-spacing="1">B-SIDE</text>
+<text x="640" y="806" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">hype: accent rail + one ≤400ms enter split, then still. Archival everywhere else.</text>
+<rect x="0" y="828" width="1440" height="72" fill="#0E1116"/>
+<line x1="0" y1="828" x2="1440" y2="828" stroke="#1F2630"/>
+<clipPath id="cpl"><rect x="16" y="840" width="48" height="48"/></clipPath>
+<g clip-path="url(#cpl)"><rect x="16" y="840" width="48" height="48" fill="#1B2A49"/>
+<circle cx="45.76" cy="859.2" r="42.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.7166666666666667"/>
+<circle cx="45.76" cy="859.2" r="39.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.6833333333333333"/>
+<circle cx="45.76" cy="859.2" r="36.0" fill="none" stroke="#F4F1DE" stroke-width="0.5333333333333333" opacity="0.65"/>
+<circle cx="45.76" cy="859.2" r="33.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.6166666666666667"/>
+<circle cx="45.76" cy="859.2" r="30.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.5833333333333333"/>
+<circle cx="45.76" cy="859.2" r="27.0" fill="none" stroke="#F4F1DE" stroke-width="0.5333333333333333" opacity="0.55"/>
+<circle cx="45.76" cy="859.2" r="24.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.5166666666666666"/>
+<circle cx="45.76" cy="859.2" r="21.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.48333333333333334"/>
+<circle cx="45.76" cy="859.2" r="18.0" fill="none" stroke="#F4F1DE" stroke-width="0.5333333333333333" opacity="0.45"/>
+<circle cx="45.76" cy="859.2" r="15.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.41666666666666663"/>
+<circle cx="45.76" cy="859.2" r="12.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.3833333333333333"/>
+<circle cx="45.76" cy="859.2" r="9.0" fill="none" stroke="#F4F1DE" stroke-width="0.5333333333333333" opacity="0.35"/>
+<circle cx="45.76" cy="859.2" r="6.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.31666666666666665"/>
+<circle cx="45.76" cy="859.2" r="3.0" fill="none" stroke="#E9C46A" stroke-width="0.5333333333333333" opacity="0.2833333333333333"/>
+</g>
+<text x="80" y="860" font-family="Space Grotesk, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="500" fill="#ECE6E8" text-anchor="start" letter-spacing="0">Signal Path · Persona One</text>
+<text x="80" y="880" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">keeps playing across spreads · never animates</text>
+<circle cx="720" cy="858" r="18" fill="#7FD1C1"/><rect x="714" y="850" width="4" height="16" fill="#07090C"/><rect x="722" y="850" width="4" height="16" fill="#07090C"/>
+<polygon points="670,858 680,851 680,865" fill="#ECE6E8"/><polygon points="760,851 770,858 760,865" fill="#ECE6E8"/>
+<rect x="520" y="886" width="400" height="3" rx="1.5" fill="#161B22"/><rect x="520" y="886" width="150" height="3" rx="1.5" fill="#7FD1C1"/>
+<text x="510" y="890" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="400" fill="#8B919A" text-anchor="end" letter-spacing="0">1:24</text><text x="930" y="890" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="400" fill="#8B919A" text-anchor="start" letter-spacing="0">3:51</text>
+<text x="1416" y="870" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="400" fill="#8B919A" text-anchor="end" letter-spacing="1">QUEUE 3</text>
+</svg>
