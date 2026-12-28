@@ -177,11 +177,13 @@ Submit your PR to `k-dot-greyz/glitchworks-tarot` `main`. Write the body to a fi
 ```bash
 gh api repos/k-dot-greyz/glitchworks-tarot/pulls -X POST \
   -f title="feat(oracle): short summary" \
-  -f head="<your-branch>" \
+  -f head="<head-owner>:<your-branch>" \
   -f base=main \
   -F draft=true \
   -F body=@/path/outside/repo/pr-body.md
 ```
+
+`head` must be qualified with the owner of the repository holding the branch: `k-dot-greyz:<branch>` for a branch pushed directly to the upstream repo, or `<your-user>:<branch>` for a fork branch.
 
 The body file should contain:
 

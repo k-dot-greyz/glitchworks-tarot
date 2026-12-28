@@ -553,4 +553,94 @@ describe('Forge edit, delete, validation, and cosmetics', () => {
     await user.click(screen.getByTestId('aether-settings-open-desktop'));
     expect(screen.getByTestId('aether-modal-settings-panel')).toHaveTextContent('cardOS_CFG');
   });
+
+  const stubFileReader = () => {
+    const captured = { onloadend: null };
+    vi.stubGlobal('FileReader', class {
+      constructor() { this.result = 'data:image/png;base64,FAKE'; }
+      set onloadend(fn) { captured.onloadend = fn; }
+      readAsDataURL() {}
+    });
+    return captured;
+  };
+
+  const uploadArt = () => {
+    const fileInput = document.querySelector('input[type="file"]');
+    fireEvent.change(fileInput, {
+      target: { files: [new File(['x'], 'art.png', { type: 'image/png' })] },
+    });
+  };
+
+  it('a late upload applies when no reset happened (control for the reset case)', async () => {
+    const user = userEvent.setup();
+    const captured = stubFileReader();
+    render(<App />);
+    await user.click(screen.getByTestId('aether-nav-forge'));
+
+    uploadArt();
+    act(() => captured.onloadend());
+
+    expect(document.querySelector('img[src="data:image/png;base64,FAKE"]')).not.toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('reset cosmetics stops a pending upload from restoring artwork', async () => {
+    const user = userEvent.setup();
+    const captured = stubFileReader();
+    render(<App />);
+    await user.click(screen.getByTestId('aether-nav-forge'));
+
+    uploadArt();
+    await user.click(screen.getByTestId('aether-forge-reset-cosmetics'));
+    act(() => captured.onloadend());
+
+    expect(document.querySelector('img[src="data:image/png;base64,FAKE"]')).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it('switching deck ends an in-progress edit so the other deck is never written', async () => {
+    const user = userEvent.setup();
+    const { default: defaultDeck } = await import('./default_deck.json');
+    localStorage.setItem(
+      'aether-decks',
+      JSON.stringify({
+        activeDeckId: 'default',
+        decks: [
+          { id: 'default', name: 'MAIN', deckBack: 'standard', cards: defaultDeck },
+          { id: 'other', name: 'OTHER', deckBack: 'standard', cards: defaultDeck },
+        ],
+      }),
+    );
+    render(<App />);
+
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByTestId('aether-modal-card-edit'));
+    expect(screen.getByTestId('aether-forge-edit-banner')).toBeInTheDocument();
+
+    await user.click(screen.getByTestId('aether-nav-dex'));
+    await user.selectOptions(screen.getByTestId('aether-deck-select'), 'other');
+    await user.click(screen.getByTestId('aether-nav-forge'));
+
+    expect(screen.queryByTestId('aether-forge-edit-banner')).not.toBeInTheDocument();
+    const other = JSON.parse(localStorage.getItem('aether-decks')).decks.find((d) => d.id === 'other');
+    expect(other.cards.find((c) => c.id === '000').name).toBe('The Fool');
+  });
+
+  it('deleting a card removes its Arena placement', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByTestId('aether-nav-arena'));
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByText('The Magician'));
+    expect(screen.getByTestId('aether-arena-clash')).toBeEnabled();
+
+    await user.click(screen.getByTestId('aether-nav-dex'));
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByTestId('aether-modal-card-delete'));
+    await user.click(screen.getByTestId('aether-modal-card-delete-confirm'));
+
+    await user.click(screen.getByTestId('aether-nav-arena'));
+    expect(screen.getByTestId('aether-arena-clash')).toBeDisabled();
+  });
 });

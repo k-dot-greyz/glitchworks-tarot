@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import INITIAL_DECK from './default_deck.json';
 import {
   Sword,
@@ -55,6 +55,15 @@ const blankForgeData = () => ({
   icon: 'Sparkles',
   ...COSMETIC_DEFAULTS,
 });
+
+// Arena slots hold copies of deck cards, so an edit or delete must be mirrored there.
+const reconcileArenaSlots = (slots, cardId, replacement) => {
+  const next = { ...slots };
+  for (const key of Object.keys(next)) {
+    if (next[key]?.id === cardId) next[key] = replacement;
+  }
+  return next;
+};
 
 const defaultStorage = createLocalStorageDeckStorage();
 const defaultTelemetry = createConsoleTelemetry();
@@ -114,7 +123,9 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
   // Forge State
   const [forgeData, setForgeData] = useState(blankForgeData);
   const [editingCardId, setEditingCardId] = useState(null);
+  const [editCardDeckId, setEditCardDeckId] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const uploadTokenRef = useRef(0);
 
   // Sync CSS variables for Glitchworks aesthetic
   useEffect(() => {
@@ -226,11 +237,22 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
     setRevealedCardIds([]); // Reset reveals on new draw
   };
 
+  // An edit is keyed by card id, and setDeck writes to the active deck, so leaving that deck ends the edit.
+  useEffect(() => {
+    if (editingCardId !== null && editCardDeckId !== activeDeckId) {
+      setEditingCardId(null);
+      setEditCardDeckId(null);
+      setForgeData(blankForgeData());
+    }
+  }, [activeDeckId, editingCardId, editCardDeckId]);
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
+      const token = uploadTokenRef.current;
       const reader = new FileReader();
       reader.onloadend = () => {
+        if (token !== uploadTokenRef.current) return;
         setForgeData(prev => ({ ...prev, customImage: reader.result }));
       };
       reader.readAsDataURL(file);
@@ -239,12 +261,20 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
 
   const nameError = forgeData.name.trim() === '' ? 'ENTITY DESIGNATION REQUIRED' : '';
 
+  // Pending FileReader callbacks check this token, so a reset or save cannot be undone by a late upload.
+  const invalidatePendingUploads = () => {
+    uploadTokenRef.current += 1;
+  };
+
   const resetCosmetics = () => {
+    invalidatePendingUploads();
     setForgeData((prev) => ({ ...prev, ...COSMETIC_DEFAULTS }));
   };
 
-  const cancelEdit = () => {
+  const endEdit = () => {
+    invalidatePendingUploads();
     setEditingCardId(null);
+    setEditCardDeckId(null);
     setForgeData(blankForgeData());
   };
 
@@ -254,7 +284,9 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
   };
 
   const editSelectedCardInForge = () => {
+    invalidatePendingUploads();
     setEditingCardId(selectedCard.id);
+    setEditCardDeckId(activeDeckId);
     setForgeData({ ...blankForgeData(), ...selectedCard });
     closeCardModal();
     setView('forge');
@@ -264,6 +296,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
     if (!selectedCard || deck.length <= 1) return;
     const targetId = selectedCard.id;
     setDeck((prev) => prev.filter((c) => c.id !== targetId));
+    setArenaSlots((prev) => reconcileArenaSlots(prev, targetId, null));
     closeCardModal();
   };
 
@@ -274,15 +307,17 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
       const updated = { ...forgeData, id: editingCardId };
       if (!validateCard(updated)) return;
       setDeck((prev) => prev.map((c) => (c.id === editingCardId ? updated : c)));
-      setEditingCardId(null);
-      setForgeData(blankForgeData());
+      setArenaSlots((prev) => reconcileArenaSlots(prev, editingCardId, updated));
+      endEdit();
       setView('dex');
       return;
     }
 
     // An edited card deleted in the meantime is saved as a new entity rather than lost.
+    invalidatePendingUploads();
     compileForgeCard(forgeData);
     setEditingCardId(null);
+    setEditCardDeckId(null);
     setView('dex');
     setForgeData((prev) => ({ ...prev, name: 'Next Entity', ...COSMETIC_DEFAULTS }));
   };
@@ -1004,7 +1039,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
             <button
               type="button"
               data-testid="aether-forge-edit-cancel"
-              onClick={cancelEdit}
+              onClick={endEdit}
               className="text-white/60 hover:text-white"
             >
               CANCEL_EDIT
