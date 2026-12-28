@@ -34,7 +34,7 @@ n8n/                 # Automation workflow JSON (Slack sync)
 linear/              # Linear integration config
 ```
 
-**Local dev:** `npm install` → `npm run dev` → [http://localhost:5173](http://localhost:5173) (Vite default). Override with `vite --port` or env as needed — do not hardcode ports in domain logic.
+**Local dev:** `npm ci --legacy-peer-deps` → `npm run dev` → [http://localhost:5173](http://localhost:5173) (Vite default). Override with `vite --port` or env as needed — do not hardcode ports in domain logic.
 
 ---
 
@@ -128,7 +128,7 @@ Use a descriptive prefix: `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore
 Write standards-compliant React/JS code. Before committing, run the project quality gates:
 
 ```bash
-npm install
+npm ci --legacy-peer-deps   # ESLint 10 vs plugin peer-dep mismatch: this flag is required
 
 # Lint (ESLint 10 + React plugins)
 npm run lint
@@ -172,22 +172,28 @@ git push -u origin HEAD
 
 ### Step 6: Create Your Pull Request
 
-Submit your PR to `k-dot-greyz/glitchworks-tarot` `main`:
+Submit your PR to `k-dot-greyz/glitchworks-tarot` `main`. Write the body to a file **outside the repo**, then create the draft via the REST API (the `gh pr create` porcelain is unavailable in some sessions; `gh api` works):
 
 ```bash
-gh pr create --repo k-dot-greyz/glitchworks-tarot --base main \
-  --title "feat(oracle): short summary" \
-  --body "$(cat <<'EOF'
+gh api repos/k-dot-greyz/glitchworks-tarot/pulls -X POST \
+  -f title="feat(oracle): short summary" \
+  -f head="<your-branch>" \
+  -f base=main \
+  -F draft=true \
+  -F body=@/path/outside/repo/pr-body.md
+```
+
+The body file should contain:
+
+```markdown
 ## Summary
 - …
 
 ## Test plan
 - [ ] `npm run lint`
-- [ ] `npm run test`
+- [ ] `npm run test -- --coverage`
 - [ ] `npm run build`
 - [ ] `npm run test:e2e`
-EOF
-)"
 ```
 
 > **Note:** If `origin` already points at `k-dot-greyz/glitchworks-tarot` (no personal fork), push your branch to `origin` and open the PR the same way.
