@@ -3,6 +3,7 @@ import { renderHook, act } from '@testing-library/react';
 import { usePersistedDeck } from './usePersistedDeck.js';
 import { createMemoryDeckStorage } from '../adapters/memoryDeckStorage.js';
 import { AetherTestFixtures } from '../test/fixtures/AetherTestFixtures.js';
+import { aetherConfig } from '../config/aetherConfig.js';
 
 const forgeFallbackDeck = [
   {
@@ -147,5 +148,38 @@ describe('usePersistedDeck', () => {
       'DECKS_SAVE_QUOTA_EXCEEDED',
       expect.objectContaining({ error: 'QuotaExceededError' }),
     );
+  });
+});
+
+describe('usePersistedDeck — migration and last-deck guard', () => {
+  const fixtures = new AetherTestFixtures();
+  const fallbackDeck = [fixtures.validCard({ id: '001', name: 'Fallback' })];
+
+  it('migrates a legacy single-deck blob when aether-decks is absent', () => {
+    const legacyCards = [fixtures.validCard({ id: '042', name: 'Legacy Relic' })];
+    const storage = createMemoryDeckStorage({
+      [aetherConfig.storageKey]: JSON.stringify(legacyCards),
+    });
+
+    const { result } = renderHook(() =>
+      usePersistedDeck(storage, null, fallbackDeck),
+    );
+
+    expect(result.current.deck.map((c) => c.name)).toEqual(['Legacy Relic']);
+  });
+
+  it('deleteDeck never removes the last remaining deck', () => {
+    const storage = createMemoryDeckStorage();
+    const { result } = renderHook(() =>
+      usePersistedDeck(storage, null, fallbackDeck),
+    );
+    const onlyId = result.current.activeDeckId;
+
+    act(() => {
+      result.current.deleteDeck(onlyId);
+    });
+
+    expect(result.current.decks).toHaveLength(1);
+    expect(result.current.activeDeckId).toBe(onlyId);
   });
 });

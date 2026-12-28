@@ -112,3 +112,14 @@ describe('deckValidation', () => {
     });
   });
 });
+
+describe('validateCard — required text fields', () => {
+  const fixtures = new AetherTestFixtures();
+
+  it('rejects a card missing desc or with a blank type', () => {
+    const noDesc = fixtures.validCard();
+    delete noDesc.desc;
+    expect(validateCard(noDesc)).toBe(false);
+    expect(validateCard(fixtures.validCard({ type: '   ' }))).toBe(false);
+  });
+});

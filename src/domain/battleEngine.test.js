@@ -182,3 +182,18 @@ describe('battleEngine', () => {
     });
   });
 });
+
+describe('battleEngine — unknown ruleset fallback', () => {
+  const fixtures = new AetherTestFixtures();
+
+  it('an unknown ruleset id scores exactly like the standard ruleset', () => {
+    const p1 = fixtures.validCard({ id: '010', type: 'fire', atk: 50, spd: 20 });
+    const p2 = fixtures.validCard({ id: '011', type: 'wind', atk: 40, spd: 30 });
+
+    const standard = resolveBattleWithEngine(p1, p2, 'standard', 'standard');
+    const unknown = resolveBattleWithEngine(p1, p2, 'standard', 'not-a-ruleset');
+
+    expect(unknown.p1Score).toBe(standard.p1Score);
+    expect(unknown.p2Score).toBe(standard.p2Score);
+  });
+});
