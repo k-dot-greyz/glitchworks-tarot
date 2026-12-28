@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import INITIAL_DECK from './default_deck.json';
 import {
   Sword,
@@ -31,8 +31,40 @@ import { rulesets } from './domain/rulesets.js';
 import { drawSpread } from './domain/deckState.js';
 import { createLocalStorageDeckStorage } from './adapters/localStorageDeckStorage.js';
 import { createConsoleTelemetry } from './adapters/consoleTelemetry.js';
+import { validateCard } from './domain/deckValidation.js';
 
 // Default instances for cases where they are not injected (e.g., tests or standard rendering)
+const COSMETIC_DEFAULTS = {
+  customImage: null,
+  hideStats: false,
+  hideDesc: false,
+  frame: 'standard',
+  hat: 'none',
+  rarity: 'common',
+  ability: 'none',
+};
+
+const blankForgeData = () => ({
+  id: '999',
+  name: 'New Entity',
+  sub: 'Unknown Origin',
+  type: 'void',
+  stats: { atk: 50, def: 50, spd: 50 },
+  desc: 'An anomaly in the system. Properties yet to be defined.',
+  image: 'text-indigo-400',
+  icon: 'Sparkles',
+  ...COSMETIC_DEFAULTS,
+});
+
+// Arena slots hold copies of deck cards, so an edit or delete must be mirrored there.
+const reconcileArenaSlots = (slots, cardId, replacement) => {
+  const next = { ...slots };
+  for (const key of Object.keys(next)) {
+    if (next[key]?.id === cardId) next[key] = replacement;
+  }
+  return next;
+};
+
 const defaultStorage = createLocalStorageDeckStorage();
 const defaultTelemetry = createConsoleTelemetry();
 
@@ -49,6 +81,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
     duplicateDeck,
     renameDeck,
     deleteDeck,
+    setDeck,
     compileForgeCard,
   } = usePersistedDeck(storage, telemetry, INITIAL_DECK);
   const [selectedCard, setSelectedCard] = useState(null);
@@ -88,23 +121,11 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
   const [oracleLayout, setOracleLayout] = useState('threeCard');
 
   // Forge State
-  const [forgeData, setForgeData] = useState({
-    id: '999',
-    name: 'New Entity',
-    sub: 'Unknown Origin',
-    type: 'void',
-    stats: { atk: 50, def: 50, spd: 50 },
-    desc: 'An anomaly in the system. Properties yet to be defined.',
-    image: 'text-indigo-400',
-    icon: 'Sparkles',
-    customImage: null,
-    hideStats: false,
-    hideDesc: false,
-    frame: 'standard',
-    hat: 'none',
-    rarity: 'common',
-    ability: 'none'
-  });
+  const [forgeData, setForgeData] = useState(blankForgeData);
+  const [editingCardId, setEditingCardId] = useState(null);
+  const [editCardDeckId, setEditCardDeckId] = useState(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const uploadTokenRef = useRef(0);
 
   // Sync CSS variables for Glitchworks aesthetic
   useEffect(() => {
@@ -216,31 +237,89 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
     setRevealedCardIds([]); // Reset reveals on new draw
   };
 
+  // An edit is keyed by card id, and setDeck writes to the active deck, so leaving that deck ends the edit.
+  useEffect(() => {
+    if (editingCardId !== null && editCardDeckId !== activeDeckId) {
+      setEditingCardId(null);
+      setEditCardDeckId(null);
+      setForgeData(blankForgeData());
+    }
+  }, [activeDeckId, editingCardId, editCardDeckId]);
+
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     if (file) {
+      const token = uploadTokenRef.current;
       const reader = new FileReader();
       reader.onloadend = () => {
+        if (token !== uploadTokenRef.current) return;
         setForgeData(prev => ({ ...prev, customImage: reader.result }));
       };
       reader.readAsDataURL(file);
     }
   };
 
+  const nameError = forgeData.name.trim() === '' ? 'ENTITY DESIGNATION REQUIRED' : '';
+
+  // Pending FileReader callbacks check this token, so a reset or save cannot be undone by a late upload.
+  const invalidatePendingUploads = () => {
+    uploadTokenRef.current += 1;
+  };
+
+  const resetCosmetics = () => {
+    invalidatePendingUploads();
+    setForgeData((prev) => ({ ...prev, ...COSMETIC_DEFAULTS }));
+  };
+
+  const endEdit = () => {
+    invalidatePendingUploads();
+    setEditingCardId(null);
+    setEditCardDeckId(null);
+    setForgeData(blankForgeData());
+  };
+
+  const closeCardModal = () => {
+    setSelectedCard(null);
+    setConfirmDelete(false);
+  };
+
+  const editSelectedCardInForge = () => {
+    invalidatePendingUploads();
+    setEditingCardId(selectedCard.id);
+    setEditCardDeckId(activeDeckId);
+    setForgeData({ ...blankForgeData(), ...selectedCard });
+    closeCardModal();
+    setView('forge');
+  };
+
+  const deleteSelectedCard = () => {
+    if (!selectedCard || deck.length <= 1) return;
+    const targetId = selectedCard.id;
+    setDeck((prev) => prev.filter((c) => c.id !== targetId));
+    setArenaSlots((prev) => reconcileArenaSlots(prev, targetId, null));
+    closeCardModal();
+  };
+
   const saveForgeCard = () => {
+    if (nameError) return;
+
+    if (editingCardId !== null && deck.some((c) => c.id === editingCardId)) {
+      const updated = { ...forgeData, id: editingCardId };
+      if (!validateCard(updated)) return;
+      setDeck((prev) => prev.map((c) => (c.id === editingCardId ? updated : c)));
+      setArenaSlots((prev) => reconcileArenaSlots(prev, editingCardId, updated));
+      endEdit();
+      setView('dex');
+      return;
+    }
+
+    // An edited card deleted in the meantime is saved as a new entity rather than lost.
+    invalidatePendingUploads();
     compileForgeCard(forgeData);
+    setEditingCardId(null);
+    setEditCardDeckId(null);
     setView('dex');
-    setForgeData((prev) => ({
-      ...prev,
-      name: 'Next Entity',
-      customImage: null,
-      hideStats: false,
-      hideDesc: false,
-      frame: 'standard',
-      hat: 'none',
-      rarity: 'common',
-      ability: 'none',
-    }));
+    setForgeData((prev) => ({ ...prev, name: 'Next Entity', ...COSMETIC_DEFAULTS }));
   };
 
   // --- VIEWS ---
@@ -372,6 +451,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
               isFlipped={!showDeckBacks}
               onClick={() => {
                 setSelectedCard(card);
+                setConfirmDelete(false);
                 setModalCardFlipped(true);
               }}
               deckBack={deckBack}
@@ -934,13 +1014,38 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
           type="button"
           data-testid="aether-forge-compile"
           onClick={saveForgeCard}
-          className="w-64 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded font-bold font-mono text-sm tracking-widest shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all active:scale-95 hover:border-emerald-300 border border-transparent"
+          disabled={nameError !== ''}
+          className="w-64 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4 rounded font-bold font-mono text-sm tracking-widest shadow-[0_0_20px_rgba(16,185,129,0.5)] transition-all active:scale-95 hover:border-emerald-300 border border-transparent disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100"
         >
-          <Save size={18} /> COMPILE ENTITY
+          <Save size={18} /> {editingCardId !== null ? 'SAVE_CHANGES' : 'COMPILE ENTITY'}
+        </button>
+        <button
+          type="button"
+          data-testid="aether-forge-reset-cosmetics"
+          onClick={resetCosmetics}
+          className="font-mono text-[10px] uppercase tracking-widest text-white/50 hover:text-white transition-colors"
+        >
+          RESET_COSMETICS
         </button>
       </div>
 
       <div className="w-full max-w-md space-y-8 bg-black/60 backdrop-blur-md p-6 md:p-8 rounded-xl border border-white/10 order-2 lg:order-1 shadow-2xl">
+        {editingCardId !== null && (
+          <div
+            data-testid="aether-forge-edit-banner"
+            className="flex items-center justify-between gap-3 border border-amber-500/40 bg-amber-900/20 text-amber-300 px-3 py-2 rounded font-mono text-[10px] uppercase tracking-widest"
+          >
+            <span>EDITING_ENTITY {editingCardId}</span>
+            <button
+              type="button"
+              data-testid="aether-forge-edit-cancel"
+              onClick={endEdit}
+              className="text-white/60 hover:text-white"
+            >
+              CANCEL_EDIT
+            </button>
+          </div>
+        )}
         <div className="flex items-center gap-3 border-b border-white/10 pb-4">
           <Hammer className="text-emerald-400" />
           <h2 className="text-xl font-light tracking-widest uppercase glitch-text">
@@ -956,11 +1061,21 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
             <input
               type="text"
               value={forgeData.name}
+              aria-invalid={nameError !== ''}
               onChange={(e) =>
                 setForgeData({ ...forgeData, name: e.target.value })
               }
               className="w-full bg-slate-900/50 border border-white/10 rounded px-3 py-3 text-white font-bold focus:outline-none focus:border-emerald-500 focus:bg-slate-800 transition-colors"
             />
+            {nameError && (
+              <p
+                data-testid="aether-forge-error"
+                role="alert"
+                className="mt-2 text-[10px] font-mono text-red-400 uppercase tracking-widest"
+              >
+                {nameError}
+              </p>
+            )}
           </div>
           <div>
             <label className="block text-[10px] font-mono text-emerald-500/70 mb-2 uppercase tracking-widest">
@@ -1242,7 +1357,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
             </button>
             <div>
               <h3 className="text-xl font-light tracking-widest glitch-text mb-1">
-                SYSTEM_CFG
+                cardOS_CFG
               </h3>
               <p className="text-xs font-mono text-white/40">
                 Adjust UI degradation levels
@@ -1300,7 +1415,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
             <div className="flex items-center gap-2 group cursor-pointer">
               <Layers className="text-indigo-500 group-hover:animate-spin" />
               <span className="font-bold tracking-tighter text-xl glitch-hover">
-                GLITCH<span className="font-light text-white/50">WORKS</span>
+                cardOS <span className="font-light text-white/50 text-[10px] tracking-widest uppercase">by GlitchWorks</span>
               </span>
             </div>
             <button
@@ -1371,7 +1486,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
         <div
           data-testid="aether-modal-card"
           className="fixed inset-0 z-[900] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-in fade-in duration-200"
-          onClick={() => setSelectedCard(null)}
+          onClick={closeCardModal}
         >
           <div
             className="relative transform transition-transform animate-in zoom-in-95 duration-300"
@@ -1381,7 +1496,7 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
               type="button"
               data-testid="aether-modal-card-close"
               className="absolute -top-16 right-0 text-white/50 hover:text-white transition-colors bg-white/5 p-2 rounded-full border border-white/10"
-              onClick={() => setSelectedCard(null)}
+              onClick={closeCardModal}
             >
               <X size={24} />
             </button>
@@ -1395,6 +1510,47 @@ export default function App({ storage = defaultStorage, telemetry = defaultTelem
             <p className="text-center text-white/40 font-mono text-[10px] uppercase tracking-widest mt-4 animate-pulse">
               Click Card to Flip
             </p>
+            <div className="flex justify-center items-center gap-3 mt-4 font-mono text-[10px] uppercase tracking-widest">
+              <button
+                type="button"
+                data-testid="aether-modal-card-edit"
+                onClick={editSelectedCardInForge}
+                className="px-3 py-2 rounded border border-emerald-500/40 text-emerald-400 hover:bg-emerald-900/30 transition-colors"
+              >
+                EDIT_IN_FORGE
+              </button>
+              {confirmDelete ? (
+                <>
+                  <button
+                    type="button"
+                    data-testid="aether-modal-card-delete-confirm"
+                    onClick={deleteSelectedCard}
+                    className="px-3 py-2 rounded border border-red-500/60 bg-red-900/40 text-red-300 hover:bg-red-900/60 transition-colors"
+                  >
+                    CONFIRM_DELETE
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="aether-modal-card-delete-cancel"
+                    onClick={() => setConfirmDelete(false)}
+                    className="px-3 py-2 rounded border border-white/20 text-white/60 hover:text-white transition-colors"
+                  >
+                    KEEP
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  data-testid="aether-modal-card-delete"
+                  disabled={deck.length <= 1}
+                  title={deck.length <= 1 ? 'A deck needs at least one card' : undefined}
+                  onClick={() => setConfirmDelete(true)}
+                  className="px-3 py-2 rounded border border-red-500/40 text-red-400 hover:bg-red-900/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  DELETE_CARD
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

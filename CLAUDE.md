@@ -35,10 +35,10 @@ Before opening a PR, match CI: `lint` → `test -- --coverage` → `build` → `
 ```
 src/
   App.jsx                 # Single-file shell: all 4 views, nav, modals, drag-and-drop
-  dynamic_deck.json        # Default/fallback card data shipped with the app
+  default_deck.json        # Default/fallback card data shipped with the app
   domain/                  # Pure functions — no React, no I/O, no globals
     deckState.js            # hydrate/dehydrate deck, forgeCard (new-card ID gen), drawSpread (Fisher-Yates)
-    deckValidation.js        # validateCard / validateDeck / parseStoredDeck (Result-style {ok, ...})
+    deckValidation.js        # validateCard / validateDeck return booleans; parseStoredDeck returns Result-style {ok, ...}
     battleEngine.js           # resolveBattleWithEngine + arenaModes (standard/speedBlitz/suddenDeath/combatDisabled)
     rulesets.js                # TCG-layout definitions (standard/mtg/yugioh/pokemon): zones, banlists, calculateScore
     elemental.js                # ELEMENTAL_ADVANTAGE matrix + getTypeColor
@@ -100,10 +100,10 @@ This codebase follows a deliberate "agnostic pipeline" discipline (full rational
 
 - **Battle scoring**: `resolveBattleWithEngine(p1, p2, modeId, rulesetId)` in `battleEngine.js`.
   Non-`standard` rulesets use their own `calculateScore`; `standard` ruleset defers to the arena
-  mode's `applyBase`/`applyElemental` modifiers, then elemental advantage (`elemental.js`) is
-  applied, then card `ability` (`overdrive`, `ironWall`, `voidShield`) adjusts the result. Read this
-  function fully before changing combat math — the order of operations (base → ability → elemental
-  → ability override → aggregate) is significant.
+  mode's `applyBase`/`applyElemental` modifiers, elemental advantage (`elemental.js`) multiplies the
+  result, and card `ability` (`overdrive`, `ironWall`, `voidShield`) hooks run at points the mode
+  defines. Read `resolveBattleWithEngine` fully before changing combat math — the ordering is
+  significant and is not fully captured here.
 - **Deck persistence/migration**: `usePersistedDeck` first looks for the new multi-deck shape
   (`{ activeDeckId, decks: [...] }` under key `"aether-decks"`), and falls back to migrating a
   legacy single-deck blob at `aetherConfig.storageKey` (`"aether-deck"`). If you change the deck
@@ -119,21 +119,23 @@ This codebase follows a deliberate "agnostic pipeline" discipline (full rational
 
 - **Unit/component**: Vitest + Testing Library + `jest-dom`, config in `vitest.config.js`
   (`environment: jsdom`, coverage via v8 over `src/**/*.{js,jsx}`). Domain modules have dedicated
-  `*.test.js` files (`battle.test.js`, `battleEngine.test.js`, `deckState.test.js`,
-  `deckValidation.test.js`, `deckStorage.test.js`); `App.test.jsx` covers integration-level RTL
-  behavior (nav switching, modals, oracle draw).
+  `*.test.js` files in `src/domain/` (`battle.test.js`, `battleEngine.test.js`, `deckState.test.js`,
+  `deckValidation.test.js`, `rulesets.test.js`); adapter tests live in `src/adapters/`
+  (`deckStorage.test.js`); `App.test.jsx` covers integration-level RTL behavior (nav switching,
+  modals, oracle draw).
 - **E2E**: Playwright (`playwright.config.ts`), runs against a built `vite preview` on
   `127.0.0.1:4173`. CI builds first and only runs `preview` for the webServer; locally it builds AND
   previews. Specs live in `e2e/*.spec.ts`.
 - **Selectors**: stable `data-testid="aether-<area>-<element>"` hooks — see `docs/TESTIDS.md` for the
   authoritative table. Update that table whenever you add/remove a `data-testid` in `App.jsx`. Don't
   add IDs to every wrapper — only nav, modals, primary actions, and key view roots.
-- Run `npm run lint && npm run test && npm run build && npm run test:e2e` before considering a change
-  done — this mirrors CI exactly.
+- Run `npm run lint && npm run test -- --coverage && npm run build && npm run test:e2e` before
+  considering a change done — this mirrors CI exactly.
 
 ## Commit & PR conventions
 
-- **Conventional Commits**, enforced by Husky + Commitlint (`.commitlintrc.yaml`): header format
+- **Conventional Commits**, defined by Commitlint (`.commitlintrc.yaml`; no Husky hook is present in
+  this tree, so commit-time enforcement is not automatic): header format
   `type(scope): subject`, types limited to `build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test`,
   lower-case type, max 100-char header, non-empty subject.
 - Branch prefixes: `feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `chore/`.
