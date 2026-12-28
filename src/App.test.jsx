@@ -429,3 +429,128 @@ describe('App', () => {
     expect(screen.getByTestId('aether-arena-log')).toHaveTextContent('BANNED IN MTG BATTLEFIELD');
   });
 });
+
+describe('Forge edit, delete, validation, and cosmetics', () => {
+  const storedCards = () =>
+    JSON.parse(localStorage.getItem('aether-decks')).decks[0].cards;
+
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it('edit in forge overwrites the selected card in place without adding a duplicate', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const before = storedCards().length;
+
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByTestId('aether-modal-card-edit'));
+
+    expect(screen.getByTestId('aether-view-forge')).toBeInTheDocument();
+    expect(screen.getByTestId('aether-forge-edit-banner')).toHaveTextContent('EDITING_ENTITY 000');
+
+    const nameInput = screen.getByDisplayValue('The Fool');
+    await user.clear(nameInput);
+    await user.type(nameInput, 'Fool Prime');
+    await user.click(screen.getByTestId('aether-forge-compile'));
+
+    const cards = storedCards();
+    expect(cards).toHaveLength(before);
+    expect(cards.find((c) => c.id === '000').name).toBe('Fool Prime');
+    expect(screen.queryByTestId('aether-forge-edit-banner')).not.toBeInTheDocument();
+  });
+
+  it('cancel edit leaves the deck untouched and clears edit mode', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByTestId('aether-modal-card-edit'));
+
+    await user.click(screen.getByTestId('aether-forge-edit-cancel'));
+
+    expect(screen.queryByTestId('aether-forge-edit-banner')).not.toBeInTheDocument();
+    expect(storedCards().find((c) => c.id === '000').name).toBe('The Fool');
+  });
+
+  it('delete requires a second confirmation step and removes the card', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const before = storedCards().length;
+
+    await user.click(screen.getByText('The Fool'));
+    await user.click(screen.getByTestId('aether-modal-card-delete'));
+    expect(storedCards()).toHaveLength(before);
+
+    await user.click(screen.getByTestId('aether-modal-card-delete-confirm'));
+
+    expect(storedCards()).toHaveLength(before - 1);
+    expect(storedCards().find((c) => c.id === '000')).toBeUndefined();
+    expect(screen.queryByTestId('aether-modal-card')).not.toBeInTheDocument();
+  });
+
+  it('delete is blocked and disabled when the deck has only one card', async () => {
+    const user = userEvent.setup();
+    const { default: defaultDeck } = await import('./default_deck.json');
+    localStorage.setItem(
+      'aether-decks',
+      JSON.stringify({
+        activeDeckId: 'solo',
+        decks: [{ id: 'solo', name: 'SOLO', deckBack: 'standard', cards: [defaultDeck[0]] }],
+      }),
+    );
+    render(<App />);
+
+    await user.click(screen.getByText('The Fool'));
+    expect(screen.getByTestId('aether-modal-card-delete')).toBeDisabled();
+    expect(storedCards()).toHaveLength(1);
+  });
+
+  it('blocks compile with an inline error when the entity designation is empty', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByTestId('aether-nav-forge'));
+
+    const nameInput = screen.getByDisplayValue('New Entity');
+    await user.clear(nameInput);
+
+    expect(screen.getByTestId('aether-forge-error')).toHaveTextContent('ENTITY DESIGNATION REQUIRED');
+    expect(screen.getByTestId('aether-forge-compile')).toBeDisabled();
+
+    await user.type(nameInput, 'Void Herald');
+
+    expect(screen.queryByTestId('aether-forge-error')).not.toBeInTheDocument();
+    expect(screen.getByTestId('aether-forge-compile')).toBeEnabled();
+  });
+
+  it('reset cosmetics clears frame, hat, rarity, ability, and flags but keeps identity fields', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByTestId('aether-nav-forge'));
+
+    await user.selectOptions(screen.getByTestId('aether-forge-frame'), 'glitchMatrix');
+    await user.selectOptions(screen.getByTestId('aether-forge-rarity'), 'glitched');
+    await user.selectOptions(screen.getByTestId('aether-forge-ability'), 'voidShield');
+
+    await user.click(screen.getByTestId('aether-forge-reset-cosmetics'));
+
+    expect(screen.getByTestId('aether-forge-frame').value).toBe('standard');
+    expect(screen.getByTestId('aether-forge-rarity').value).toBe('common');
+    expect(screen.getByTestId('aether-forge-ability').value).toBe('none');
+    expect(screen.getByDisplayValue('New Entity')).toBeInTheDocument();
+  });
+
+  it('brand header reads cardOS and settings reads cardOS_CFG', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByTestId('aether-nav')).toHaveTextContent('cardOS');
+    expect(screen.getByTestId('aether-nav')).toHaveTextContent('by GlitchWorks');
+
+    await user.click(screen.getByTestId('aether-settings-open-desktop'));
+    expect(screen.getByTestId('aether-modal-settings-panel')).toHaveTextContent('cardOS_CFG');
+  });
+});
